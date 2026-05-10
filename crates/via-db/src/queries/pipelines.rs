@@ -35,6 +35,33 @@ pub async fn create(
     .map_err(DbError::Sqlx)
 }
 
+pub async fn update(
+    pool: &DbPool,
+    id: Uuid,
+    name: Option<&str>,
+    description: Option<Option<&str>>,
+    canvas_state: Option<serde_json::Value>,
+) -> Result<Pipeline, DbError> {
+    sqlx::query_as::<_, Pipeline>(
+        "UPDATE pipelines
+         SET name         = COALESCE($2, name),
+             description  = CASE WHEN $3 THEN $4 ELSE description END,
+             canvas_state = COALESCE($5, canvas_state),
+             updated_at   = now()
+         WHERE id = $1
+         RETURNING *",
+    )
+    .bind(id)
+    .bind(name)
+    .bind(description.is_some())
+    .bind(description.flatten())
+    .bind(canvas_state)
+    .fetch_optional(pool)
+    .await
+    .map_err(DbError::Sqlx)?
+    .ok_or(DbError::NotFound)
+}
+
 pub async fn update_canvas(
     pool: &DbPool,
     id: Uuid,

@@ -1,5 +1,6 @@
 pub mod auth;
 pub mod health;
+pub mod pipelines;
 pub mod setup;
 
 use crate::state::AppState;
@@ -31,6 +32,11 @@ pub fn build_router(state: AppState) -> Router {
         .route("/api/v1/auth/login", post(auth::login))
         .route("/api/v1/auth/refresh", post(auth::refresh))
         .route("/api/v1/setup/init", post(setup::init))
+        .route("/api/v1/pipelines", get(pipelines::list).post(pipelines::create))
+        .route("/api/v1/pipelines/:id", get(pipelines::get).put(pipelines::update).delete(pipelines::delete))
+        .route("/api/v1/pipelines/:id/activate", post(pipelines::activate))
+        .route("/api/v1/pipelines/:id/pause", post(pipelines::pause))
+        .route("/api/v1/pipelines/:id/validate", post(pipelines::validate))
         .layer(TraceLayer::new_for_http())
         .layer(cors)
         .with_state(state)
