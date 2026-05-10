@@ -1,0 +1,18 @@
+[workspace]
+members = [
+    "crates/hl7-mllp",
+    # crates below are added as sessions are completed (SDD §16.2)
+    # "crates/via-core",
+    # "crates/via-api",
+    # "crates/via-executor",
+    # "crates/via-db",
+    # "crates/connectors/via-conn-hl7v2",
+    # "crates/connectors/via-conn-fhir",
+    # "crates/connectors/via-conn-edi",
+    # "crates/connectors/via-conn-rest",
+    # "crates/connectors/via-conn-csv",
+    # "crates/connectors/via-conn-db",
+    # "crates/connectors/via-conn-decidere",
+    # "crates/connectors/via-conn-mapper",
+]
+resolver = "2"
