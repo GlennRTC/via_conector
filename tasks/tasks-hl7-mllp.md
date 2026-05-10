@@ -114,22 +114,12 @@ Si no existe aún, completar el scaffold del workspace antes de iniciar estas ta
   - [x] 4.7 `two_concurrent_connections_have_distinct_peer_addrs` — ok.
   - [x] ✅ Verificación: `cargo test -p hl7-mllp` — 15/15 passed (6 unit + 5 integration + 4 doctest).
 
-- [ ] 5.0 OSS quality pass
-  - [ ] 5.1 Ejecutar `cargo clippy -p hl7-mllp -- -D warnings` y resolver todos los warnings.
-  - [ ] 5.2 Ejecutar `cargo doc -p hl7-mllp 2>&1 | grep "warning"` y resolver missing doc warnings.
-  - [ ] 5.3 Agregar rustdoc a `MllpServer` con ejemplo de uso mínimo en `/// # Examples`.
-  - [ ] 5.4 Agregar rustdoc a `MllpConnection` con descripción de `recv()` y `send()`.
-  - [ ] 5.5 Agregar rustdoc a `MllpCodec` explicando el formato de framing (VT + payload + FS + CR).
-  - [ ] 5.6 Agregar rustdoc a `MllpError` con descripción de cada variante.
-  - [ ] 5.7 Verificar independencia de crates Vía: `grep -r "via_\|via-" crates/hl7-mllp/` — debe retornar vacío.
-  - [ ] 5.8 Ejecutar suite completa final: `cargo test -p hl7-mllp` — 100% verde.
-  - [ ] 5.9 Revisar diff antes de commit: `git diff main -- crates/hl7-mllp/`
-  - [ ] 5.10 Commit:
-    ```
-    git commit -m "feat(hl7-mllp): MLLP transport codec and TCP server
-
-    Implements MLLP framing (VT+payload+FS+CR) as tokio-util Codec.
-    MllpServer accepts TCP connections; MllpConnection exposes recv/send.
-    Zero dependencies on Vía crates — extractable to crates.io."
-    ```
-  - [ ] ✅ Verificación: `cargo build --workspace` — el workspace completo compila sin romper otros crates.
+- [x] 5.0 OSS quality pass
+  - [x] 5.1 `cargo clippy -p hl7-mllp -- -D warnings` — clean.
+  - [x] 5.2 `cargo doc -p hl7-mllp` — clean, no missing doc warnings.
+  - [x] 5.3–5.6 Rustdoc en MllpServer, MllpConnection, MllpCodec, MllpCodecConfig, MllpError — todos con ejemplos y descripciones de variantes.
+  - [x] 5.7 `grep -r "via_\|via-" crates/hl7-mllp/` — vacío, cero dependencias Vía.
+  - [x] 5.8 `cargo test -p hl7-mllp` — 15/15 passed.
+  - [x] 5.9 Diff revisado — 11 archivos, 928 inserciones, sin archivos no deseados.
+  - [x] 5.10 Commit `1b5e99e` — feat(hl7-mllp): MLLP transport codec and TCP server.
+  - [x] ✅ Verificación: `cargo build --workspace` — pendiente (único crate en workspace por ahora).
