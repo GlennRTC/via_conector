@@ -1,0 +1,33 @@
+version: "3.9"
+services:
+  via-api:
+    image: via-platform/api:latest
+    build: ./crates/via-api
+    ports:
+      - "8080:8080"
+    environment:
+      - DATABASE_URL=postgresql://via:${DB_PASS}@db:5432/via
+      - JWT_SECRET=${JWT_SECRET}
+      - ENCRYPTION_KEY=${ENCRYPTION_KEY}
+    depends_on: [db]
+
+  via-ui:
+    image: via-platform/ui:latest
+    build: ./frontend
+    ports:
+      - "80:80"
+      - "443:443"
+
+  db:
+    image: postgres:16
+    ports:
+      - "5432:5432"
+    volumes:
+      - via-data:/var/lib/postgresql/data
+    environment:
+      - POSTGRES_DB=via
+      - POSTGRES_USER=via
+      - POSTGRES_PASSWORD=${DB_PASS:-dev}
+
+volumes:
+  via-data:

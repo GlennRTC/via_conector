@@ -276,7 +276,7 @@ via/
 |---|---|---|
 | `axum` | 0.7 | Web framework for Config API |
 | `tokio` | 1 (full) | Async runtime — pipeline executor |
-| `sqlx` | 0.7 (postgres, runtime-tokio) | Database access, migrations |
+| `sqlx` | 0.8 (postgres, runtime-tokio, tls-rustls) | Database access, migrations |
 | `serde` / `serde_json` | 1 | Serialization — all message formats |
 | `uuid` | 1 (v4) | Pipeline and message IDs |
 | `tracing` / `tracing-subscriber` | 0.1 / 0.3 | Structured logging |

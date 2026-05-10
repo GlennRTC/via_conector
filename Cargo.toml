@@ -3,6 +3,7 @@ members = [
     "crates/hl7-mllp",
     # crates below are added as sessions are completed (SDD §16.2)
     "crates/via-core",
+    "crates/via-db",
     # "crates/via-api",
     # "crates/via-executor",
     # "crates/via-db",
