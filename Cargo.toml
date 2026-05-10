@@ -4,7 +4,8 @@ members = [
     # crates below are added as sessions are completed (SDD §16.2)
     "crates/via-core",
     "crates/via-db",
-    # "crates/via-api",
+    "crates/via-api",
+    # "crates/via-executor",
     # "crates/via-executor",
     # "crates/via-db",
     # "crates/connectors/via-conn-hl7v2",

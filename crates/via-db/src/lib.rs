@@ -6,6 +6,7 @@ pub mod queries;
 
 pub use error::DbError;
 pub use models::{
-    ConnectorConfig, ConnectorSecret, ErrorQueueItem, MessageLog, Pipeline, PipelineEdge, User,
+    ConnectorConfig, ConnectorSecret, ErrorQueueItem, MessageLog, Pipeline, PipelineEdge,
+    RefreshToken, User,
 };
 pub use pool::{connect, DbPool};

@@ -41,6 +41,14 @@ pub async fn get(pool: &DbPool, id: Uuid) -> Result<Option<User>, DbError> {
         .map_err(DbError::Sqlx)
 }
 
+pub async fn count(pool: &DbPool) -> Result<i64, DbError> {
+    let row: (i64,) = sqlx::query_as("SELECT COUNT(*) FROM users")
+        .fetch_one(pool)
+        .await
+        .map_err(DbError::Sqlx)?;
+    Ok(row.0)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
